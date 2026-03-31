@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block 'main' %}
+
+<!-- Page Header Start -->
+<div class="container-fluid bg-secondary mb-5">
+  <div class="d-flex flex-column align-items-center justify-content-center" style="min-height: 300px">
+    <h1 class="font-weight-semi-bold text-uppercase mb-3">Log in to existing Account</h1>
+    <div class="d-inline-flex">
+      <p class="m-0"><a href="/">Home</a></p>
+      <p class="m-0 px-2">-</p>
+      <p class="m-0">Login</p>
+    </div>
+  </div>
+</div>
+<!-- Page Header End -->
+
+<!-- Login Start -->
+<div class="container-fluid pt-5">
+  <div class="row px-xl-5 d-flex justify-content-center">
+    <div class="col-lg-6 mb-5">
+      <div class="contact-form bg-light p-30">
+        {% if errormsg %}
+        <div id="success" class="alert alert-danger">{{errormsg}}</div>
+        {% endif %}
+        <form name="sentMessage" id="contactForm" action="/login" method="post">
+          {% csrf_token %}
+          <div class="control-group">
+            <input type="email" class="form-control" id="email" name="uemail" placeholder="Your Email"
+              required="required" data-validation-required-message="Please enter your email" />
+            <p class="help-block text-danger"></p>
+          </div>
+          <div class="control-group">
+            <input type="password" class="form-control" id="password" name="upass" placeholder="Password"
+              required="required" data-validation-required-message="Please enter your password" />
+            <p class="help-block text-danger"></p>
+          </div>
+          <div class="control-group mb-3">
+            New user? <a href="/register" class="text-primary">Register here</a>
+          </div>
+          <div>
+            <button class="btn btn-primary py-2 px-4" type="submit" id="sendMessageButton">Login</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Login End -->
+
+{% endblock 'main' %}

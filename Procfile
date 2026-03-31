@@ -1,0 +1,1 @@
+web: gunicorn estore_project.wsgi --log-file -
